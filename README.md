@@ -10,3 +10,7 @@
 ## 使用说明
 
 在仓库根目录运行 `git status` 查看工作区状态，运行 `git log --oneline` 查看提交历史。
+
+## 延伸阅读
+
+- [Git 基础操作笔记](notes/git-basics.md)
