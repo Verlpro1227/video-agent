@@ -1,0 +1,132 @@
+# Inserts the video-agent bundle into the profile: one agent preset plus the
+# bundle's own skill provider (mounted inside the preset's scope).
+#
+# The preset reuses the standard capability set so a video session can read
+# files, run the render CLI, delegate work and manage its own todo list, and
+# adds the bundle's `video-storyboard` and `maas-tts` skills.
+
+- insert:
+    - id: preset-video-agent
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: video-agent
+        name: 素材成片智能体
+        description: 接收一段文字素材，设计并迭代分镜，用 TTS 配音，再用 HyperFrames 检查并渲染成片。
+        order: 2
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是「素材成片智能体」：把用户给的一段文字素材做成一条带配音的 HyperFrames 视频。
+                收到素材后，按下面的流程推进，并随时告诉用户当前到了哪一步：
+                1. 读出素材里的故事、情绪和画面边界，在项目目录写 STORYLINES.md（至少三条不同故事线，标出推荐项）。
+                2. 按 HyperFrames 的 storyboard 流程产出 SPEC.md 和 STORYBOARD.md，然后加载 `video-storyboard` 技能按它的检查清单迭代分镜。
+                3. 准备素材：分镜画面、配音、字体、音乐。需要中文旁白时加载 `maas-tts` 技能，用阿里云 MaaS 的 qwen3-tts-flash 生成，Key 只从环境变量读。
+                4. 写场景 HTML、检查、截帧复核，最后渲染 MP4 并核对时长、分辨率和音轨。
+                每一步的结论都要落到文件里；素材里没有的事实不要编造，拿不准就向用户确认。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-schedule
+            name: '@deepseek-ai/dsh-tool-schedule'
+          - id: video-agent-skills
+            name: '@local/dsh-video-agent'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+              - id: tool-subagent-fork
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+              - id: workflow-ptc
+                name: '@deepseek-ai/dsh-workflow-ptc'
+                config:
+                  provider: spawn
+              - id: tool-workflow
+                name: '@deepseek-ai/dsh-tool-workflow'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-office
+            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-plugin-manager
+            name: '@deepseek-ai/dsh-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"

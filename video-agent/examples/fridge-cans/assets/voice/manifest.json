@@ -1,0 +1,78 @@
+{
+  "voice": "Serena",
+  "model": "qwen3-tts-flash",
+  "lines": [
+    {
+      "id": "line-01",
+      "text": "他在外工作，很少回家。",
+      "file": "assets/voice/line-01.wav",
+      "duration": 2.16
+    },
+    {
+      "id": "line-02",
+      "text": "每次通话，奶奶总说自己吃得很好，不用挂念。",
+      "file": "assets/voice/line-02.wav",
+      "duration": 4.32
+    },
+    {
+      "id": "line-03",
+      "text": "这天他临时回家，奶奶出门买菜了。",
+      "file": "assets/voice/line-03.wav",
+      "duration": 3.76
+    },
+    {
+      "id": "line-04",
+      "text": "他拉开冰箱，最里面整齐摆着一排黄桃罐头，",
+      "file": "assets/voice/line-04.wav",
+      "duration": 4.96
+    },
+    {
+      "id": "line-05",
+      "text": "罐身用铅笔写着他往年回家的日期。",
+      "file": "assets/voice/line-05.wav",
+      "duration": 3.36
+    },
+    {
+      "id": "line-06",
+      "text": "奶奶记性很差，",
+      "file": "assets/voice/line-06.wav",
+      "duration": 2
+    },
+    {
+      "id": "line-07",
+      "text": "却一直记得他小时候爱吃这个。",
+      "file": "assets/voice/line-07.wav",
+      "duration": 2.48
+    },
+    {
+      "id": "line-08",
+      "text": "她提前买好存着，等着他回来。",
+      "file": "assets/voice/line-08.wav",
+      "duration": 2.8
+    },
+    {
+      "id": "line-09",
+      "text": "不少罐头早就过期了，她舍不得扔。",
+      "file": "assets/voice/line-09.wav",
+      "duration": 2.48
+    },
+    {
+      "id": "line-10",
+      "text": "奶奶回来看见他，惊喜地笑着。",
+      "file": "assets/voice/line-10.wav",
+      "duration": 3.28
+    },
+    {
+      "id": "line-11",
+      "text": "原来有些牵挂，从不说出口，",
+      "file": "assets/voice/line-11.wav",
+      "duration": 2.48
+    },
+    {
+      "id": "line-12",
+      "text": "就静静藏在冰箱深处。",
+      "file": "assets/voice/line-12.wav",
+      "duration": 3.36
+    }
+  ]
+}

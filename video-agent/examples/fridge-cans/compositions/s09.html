@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141210; }
+    #root .shot { position: absolute; inset: 0; overflow: hidden; }
+    #root .frame { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+    #root .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+      <div class="shot clip" id="s09-a" data-start="0" data-duration="2.41">
+        <div class="frame" id="s09-a-frame" data-layout-allow-overflow style="transform-origin:45% 55%">
+          <img src="assets/img/img09_expired.jpg" alt="" />
+        </div>
+      </div>
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-a-frame", { scale: 1.08 }, { scale: 1.02, duration: 2.41, ease: "power2.out" }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

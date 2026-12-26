@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141210; }
+    #root .shot { position: absolute; inset: 0; overflow: hidden; }
+    #root .frame { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+    #root .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+      <div class="shot clip" id="s08-a" data-start="0" data-duration="2.68">
+        <div class="frame" id="s08-a-frame" data-layout-allow-overflow style="transform-origin:55% 50%">
+          <img src="assets/img/img08_hands_jar.jpg" alt="" />
+        </div>
+      </div>
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s08-a-frame", { scale: 1 }, { scale: 1.07, duration: 2.68, ease: "power2.inOut" }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

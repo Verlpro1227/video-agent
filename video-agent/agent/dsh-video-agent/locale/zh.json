@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "素材成片智能体",
+    "description": "把文字素材做成带配音的 HyperFrames 视频：设计分镜、迭代分镜、TTS 配音、检查并渲染成片。安装后在新建会话的智能体预设里选择「素材成片智能体」，并内置 video-storyboard、maas-tts 两个技能。"
+  }
+}

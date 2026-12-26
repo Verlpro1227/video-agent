@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .cap { position: absolute; left: 0; right: 0; bottom: 86px; display: flex; justify-content: center; }
+    #root .cap-inner {
+      font-family: "LXGW WenKai", serif;
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: #FFF6E8;
+      background: rgba(20, 16, 13, 0.62);
+      padding: 12px 34px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+      <div class="cap clip" id="cap-01" data-start="0.05" data-duration="2.177" data-track-index="2">
+        <div class="cap-inner" id="cap-01-inner">他在外工作，很少回家。</div>
+      </div>
+      <div class="cap clip" id="cap-02" data-start="2.227" data-duration="4.249" data-track-index="2">
+        <div class="cap-inner" id="cap-02-inner">每次通话，奶奶总说自己吃得很好，不用挂念。</div>
+      </div>
+      <div class="cap clip" id="cap-03" data-start="6.476" data-duration="3.764" data-track-index="2">
+        <div class="cap-inner" id="cap-03-inner">这天他临时回家，奶奶出门买菜了。</div>
+      </div>
+      <div class="cap clip" id="cap-04" data-start="10.24" data-duration="4.892" data-track-index="2">
+        <div class="cap-inner" id="cap-04-inner">他拉开冰箱，最里面整齐摆着一排黄桃罐头，</div>
+      </div>
+      <div class="cap clip" id="cap-05" data-start="15.132" data-duration="3.288" data-track-index="2">
+        <div class="cap-inner" id="cap-05-inner">罐身用铅笔写着他往年回家的日期。</div>
+      </div>
+      <div class="cap clip" id="cap-06" data-start="18.42" data-duration="1.9" data-track-index="2">
+        <div class="cap-inner" id="cap-06-inner">奶奶记性很差，</div>
+      </div>
+      <div class="cap clip" id="cap-07" data-start="20.32" data-duration="2.45" data-track-index="2">
+        <div class="cap-inner" id="cap-07-inner">却一直记得他小时候爱吃这个。</div>
+      </div>
+      <div class="cap clip" id="cap-08" data-start="22.77" data-duration="2.68" data-track-index="2">
+        <div class="cap-inner" id="cap-08-inner">她提前买好存着，等着他回来。</div>
+      </div>
+      <div class="cap clip" id="cap-09" data-start="25.45" data-duration="2.407" data-track-index="2">
+        <div class="cap-inner" id="cap-09-inner">不少罐头早就过期了，她舍不得扔。</div>
+      </div>
+      <div class="cap clip" id="cap-10" data-start="27.857" data-duration="3.289" data-track-index="2">
+        <div class="cap-inner" id="cap-10-inner">奶奶回来看见他，惊喜地笑着。</div>
+      </div>
+      <div class="cap clip" id="cap-11" data-start="31.146" data-duration="2.488" data-track-index="2">
+        <div class="cap-inner" id="cap-11-inner">原来有些牵挂，从不说出口，</div>
+      </div>
+      <div class="cap clip" id="cap-12" data-start="33.634" data-duration="3.426" data-track-index="2">
+        <div class="cap-inner" id="cap-12-inner">就静静藏在冰箱深处。</div>
+      </div>
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-01-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 0.05);
+    tl.fromTo("#cap-02-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 2.227);
+    tl.fromTo("#cap-03-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 6.476);
+    tl.fromTo("#cap-04-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 10.24);
+    tl.fromTo("#cap-05-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 15.132);
+    tl.fromTo("#cap-06-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 18.42);
+    tl.fromTo("#cap-07-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 20.32);
+    tl.fromTo("#cap-08-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 22.77);
+    tl.fromTo("#cap-09-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 25.45);
+    tl.fromTo("#cap-10-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 27.857);
+    tl.fromTo("#cap-11-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 31.146);
+    tl.fromTo("#cap-12-inner", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 33.634);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

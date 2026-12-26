@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141210; }
+    #root .shot { position: absolute; inset: 0; overflow: hidden; }
+    #root .frame { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+    #root .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      #root .endcard { position: absolute; inset: 0; }
+      #root .endcard .plate { position: absolute; inset: 0; background: rgba(14, 11, 9, 0.72); }
+      #root .endcard .endtext { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+      #root .endcard .title { font-family: "LXGW WenKai", serif; font-weight: 700; font-size: 104px; letter-spacing: 0.08em; color: #FBF0DC; line-height: 1.1; }
+      #root .endcard .credit { font-family: "LXGW WenKai", serif; font-weight: 400; font-size: 30px; letter-spacing: 0.02em; color: #E9D7B8; }
+    
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+      <div class="shot clip" id="s12-a" data-start="0" data-duration="5.67">
+        <div class="frame" id="s12-a-frame" data-layout-allow-overflow style="transform-origin:50% 50%">
+          <img src="assets/img/img12_fridge_deep.jpg" alt="" />
+        </div>
+      </div>
+      <div class="endcard clip" id="s12-end" data-start="3.15" data-duration="2.52">
+        <div class="plate" id="s12-plate"></div>
+        <div class="endtext">
+          <div class="title" id="s12-title">冰箱里的罐头</div>
+          <div class="credit" id="s12-credit">BGM: Heartbreaking — Kevin MacLeod (CC BY 4.0)</div>
+        </div>
+      </div>
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-a-frame", { scale: 1 }, { scale: 1.04, duration: 5.67, ease: "power2.inOut" }, 0);
+    tl.fromTo("#s12-plate", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 3.15);
+    tl.fromTo(["#s12-title", "#s12-credit"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "expo.out", stagger: 0.06 }, 3.15+0.06);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>

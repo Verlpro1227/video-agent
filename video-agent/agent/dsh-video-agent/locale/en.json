@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Material-to-video agent",
+    "description": "Turns written material into a voiced HyperFrames video: storyboard, iterative review, TTS narration, render and check. Adds an agent preset 'video-agent' with the video-storyboard and maas-tts skills."
+  }
+}
