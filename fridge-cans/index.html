@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>冰箱里的罐头</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/fonts/lxgwwenkai-regular.css" />
+    <link rel="stylesheet" href="assets/fonts/lxgwwenkai-bold.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0f0a06;
+      }
+      #root { width: 100%; height: 100%; background: #0f0a06; font-family: "LXGW WenKai", serif; }
+
+      .hf-hero {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        z-index: 0;
+      }
+      .hf-vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 46%, rgba(10, 6, 3, 0) 52%, rgba(10, 6, 3, 0.34) 100%);
+      }
+      .hf-capband {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 96px;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+      }
+      .hf-capband-top {
+        top: 72px;
+        bottom: auto;
+      }
+      .hf-cap {
+        margin: 0;
+        padding: 20px 48px 24px;
+        font-family: "LXGW WenKai", serif;
+        font-weight: 700;
+        font-size: 60px;
+        line-height: 1.32;
+        letter-spacing: 0.03em;
+        text-align: center;
+        color: #fff8ec;
+        background: rgba(26, 17, 11, 0.8);
+        border-radius: 14px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      }
+      .hf-endcard {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        padding-bottom: 60px;
+      }
+      .hf-title {
+        margin: 0;
+        padding: 34px 74px 40px;
+        font-family: "LXGW WenKai", serif;
+        font-weight: 700;
+        font-size: 124px;
+        line-height: 1.2;
+        letter-spacing: 0.12em;
+        color: #fff5e2;
+        background: rgba(20, 13, 8, 0.78);
+        border-radius: 18px;
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+      }
+      .hf-credit {
+        margin: 0;
+        padding: 14px 34px 16px;
+        font-family: "LXGW WenKai", serif;
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 1.3;
+        letter-spacing: 0.04em;
+        color: #f2e5d2;
+        background: rgba(16, 10, 6, 0.9);
+        border-radius: 10px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="39.409"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="s01"
+        data-composition-id="s01"
+        data-composition-src="compositions/s01.html"
+        data-start="0"
+        data-duration="2.253"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s02"
+        data-composition-id="s02"
+        data-composition-src="compositions/s02.html"
+        data-start="2.253"
+        data-duration="4.196"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s03"
+        data-composition-id="s03"
+        data-composition-src="compositions/s03.html"
+        data-start="6.449"
+        data-duration="3.728"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s04"
+        data-composition-id="s04"
+        data-composition-src="compositions/s04.html"
+        data-start="10.177"
+        data-duration="4.789"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s05"
+        data-composition-id="s05"
+        data-composition-src="compositions/s05.html"
+        data-start="14.966"
+        data-duration="3.294"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s06"
+        data-composition-id="s06"
+        data-composition-src="compositions/s06.html"
+        data-start="18.26"
+        data-duration="2.035"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s07"
+        data-composition-id="s07"
+        data-composition-src="compositions/s07.html"
+        data-start="20.295"
+        data-duration="2.46"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s08"
+        data-composition-id="s08"
+        data-composition-src="compositions/s08.html"
+        data-start="22.755"
+        data-duration="2.779"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s09"
+        data-composition-id="s09"
+        data-composition-src="compositions/s09.html"
+        data-start="25.534"
+        data-duration="2.478"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s10"
+        data-composition-id="s10"
+        data-composition-src="compositions/s10.html"
+        data-start="28.012"
+        data-duration="3.308"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s11"
+        data-composition-id="s11"
+        data-composition-src="compositions/s11.html"
+        data-start="31.32"
+        data-duration="2.54"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s12"
+        data-composition-id="s12"
+        data-composition-src="compositions/s12.html"
+        data-start="33.86"
+        data-duration="5.549"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <audio
+        id="vo-01"
+        class="clip"
+        src="assets/voice/line-01.wav"
+        data-start="0.12"
+        data-duration="1.913"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-02"
+        class="clip"
+        src="assets/voice/line-02.wav"
+        data-start="2.373"
+        data-duration="3.856"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-03"
+        class="clip"
+        src="assets/voice/line-03.wav"
+        data-start="6.569"
+        data-duration="3.388"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-04"
+        class="clip"
+        src="assets/voice/line-04.wav"
+        data-start="10.297"
+        data-duration="4.449"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-05"
+        class="clip"
+        src="assets/voice/line-05.wav"
+        data-start="15.086"
+        data-duration="2.954"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-06"
+        class="clip"
+        src="assets/voice/line-06.wav"
+        data-start="18.38"
+        data-duration="1.695"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-07"
+        class="clip"
+        src="assets/voice/line-07.wav"
+        data-start="20.415"
+        data-duration="2.12"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-08"
+        class="clip"
+        src="assets/voice/line-08.wav"
+        data-start="22.875"
+        data-duration="2.439"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-09"
+        class="clip"
+        src="assets/voice/line-09.wav"
+        data-start="25.654"
+        data-duration="2.138"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-10"
+        class="clip"
+        src="assets/voice/line-10.wav"
+        data-start="28.132"
+        data-duration="2.968"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-11"
+        class="clip"
+        src="assets/voice/line-11.wav"
+        data-start="31.44"
+        data-duration="2.2"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-12"
+        class="clip"
+        src="assets/voice/line-12.wav"
+        data-start="33.98"
+        data-duration="3.039"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="sfx-fridge"
+        class="clip"
+        src="assets/sfx/click-soft.mp3"
+        data-start="10.727"
+        data-duration="0.36"
+        data-track-index="3"
+        data-volume="0.3"
+      ></audio>
+      <audio
+        id="sfx-jar"
+        class="clip"
+        src="assets/sfx/pop.mp3"
+        data-start="31.64"
+        data-duration="0.7"
+        data-track-index="3"
+        data-volume="0.2"
+      ></audio>
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/bgm/bed.wav"
+        data-start="0"
+        data-duration="39.409"
+        data-track-index="4"
+        data-volume="1"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0},{"t":0.55,"v":0.405},{"t":2.093,"v":0.284},{"t":2.533,"v":0.422},{"t":6.289,"v":0.309},{"t":6.729,"v":0.459},{"t":10.017,"v":0.331},{"t":10.457,"v":0.492},{"t":14.806,"v":0.36},{"t":15.246,"v":0.534},{"t":18.1,"v":0.38},{"t":18.54,"v":0.563},{"t":20.135,"v":0.392},{"t":20.575,"v":0.58},{"t":22.595,"v":0.406},{"t":23.035,"v":0.602},{"t":25.374,"v":0.423},{"t":25.814,"v":0.626},{"t":27.852,"v":0.438},{"t":28.292,"v":0.648},{"t":31.16,"v":0.457},{"t":31.6,"v":0.677},{"t":33.7,"v":0.473},{"t":34.14,"v":0.699},{"t":37.079,"v":0.49},{"t":37.519,"v":0.72},{"t":37.719,"v":0.76},{"t":38.419,"v":0.84},{"t":39.159,"v":0.28},{"t":39.409,"v":0}]}]}'
+      ></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

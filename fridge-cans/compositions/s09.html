@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s09-hero0 { transform-origin: 34% 52%; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <img
+      id="s09-hero0"
+      class="clip hf-hero"
+      src="../assets/img/img09_expired.jpg"
+      data-start="0"
+      data-duration="2.478"
+      data-track-index="0"
+      alt=""
+    />
+    <div class="hf-vignette"></div>
+    <div class="hf-capband hf-capband-top" data-track-kind="captions">
+      <p id="s09-cap" class="clip hf-cap" data-start="0.12" data-duration="2.218" data-track-index="1">不少罐头早就过期了，<br />她舍不得扔。</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-hero0", { scale: 1.05, x: 0, y: 0 }, { scale: 1.11, x: -10, y: 0, duration: 2.478, ease: "none" }, 0);
+    tl.fromTo("#s09-cap", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, 0.12);
+    tl.to("#s09-cap", { opacity: 0, duration: 0.14, ease: "power2.in" }, 2.198);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

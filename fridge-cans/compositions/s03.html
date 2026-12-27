@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s03-hero0 { transform-origin: 50% 55%; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <img
+      id="s03-hero0"
+      class="clip hf-hero"
+      src="../assets/img/img03_yard_day.jpg"
+      data-start="0"
+      data-duration="3.728"
+      data-track-index="0"
+      alt=""
+    />
+    <div class="hf-vignette"></div>
+    <div class="hf-capband" data-track-kind="captions">
+      <p id="s03-cap" class="clip hf-cap" data-start="0.12" data-duration="3.468" data-track-index="1">这天他临时回家，<br />奶奶出门买菜了。</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s03-hero0", { scale: 1.04, x: -10, y: 0 }, { scale: 1.1, x: 10, y: 0, duration: 3.728, ease: "none" }, 0);
+    tl.fromTo("#s03-cap", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, 0.12);
+    tl.to("#s03-cap", { opacity: 0, duration: 0.14, ease: "power2.in" }, 3.448);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

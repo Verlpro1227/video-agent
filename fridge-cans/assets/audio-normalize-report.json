@@ -1,0 +1,107 @@
+{
+  "voices": [
+    {
+      "name": "line-01.wav",
+      "in_i": -16,
+      "gain": 0,
+      "in_tp": -2.1,
+      "out_i": -16,
+      "out_tp": -2.1
+    },
+    {
+      "name": "line-02.wav",
+      "in_i": -16,
+      "gain": 0,
+      "in_tp": -1.5,
+      "out_i": -16,
+      "out_tp": -1.5
+    },
+    {
+      "name": "line-03.wav",
+      "in_i": -15.5,
+      "gain": -0.5,
+      "in_tp": -1.7,
+      "out_i": -16,
+      "out_tp": -2.2
+    },
+    {
+      "name": "line-04.wav",
+      "in_i": -14.4,
+      "gain": -1.6,
+      "in_tp": 0,
+      "out_i": -16,
+      "out_tp": -1.6
+    },
+    {
+      "name": "line-05.wav",
+      "in_i": -14.6,
+      "gain": -1.4,
+      "in_tp": 0,
+      "out_i": -16,
+      "out_tp": -1.5
+    },
+    {
+      "name": "line-06.wav",
+      "in_i": -16,
+      "gain": 0,
+      "in_tp": -3.3,
+      "out_i": -16,
+      "out_tp": -3.3
+    },
+    {
+      "name": "line-07.wav",
+      "in_i": -16,
+      "gain": 0,
+      "in_tp": -2,
+      "out_i": -16,
+      "out_tp": -2
+    },
+    {
+      "name": "line-08.wav",
+      "in_i": -14.5,
+      "gain": -1.5,
+      "in_tp": 0,
+      "out_i": -16,
+      "out_tp": -1.5
+    },
+    {
+      "name": "line-09.wav",
+      "in_i": -16,
+      "gain": 0,
+      "in_tp": -2.4,
+      "out_i": -16,
+      "out_tp": -2.4
+    },
+    {
+      "name": "line-10.wav",
+      "in_i": -14.7,
+      "gain": -1.3,
+      "in_tp": 0,
+      "out_i": -16,
+      "out_tp": -1.5
+    },
+    {
+      "name": "line-11.wav",
+      "in_i": -14.6,
+      "gain": -1.4,
+      "in_tp": 0.1,
+      "out_i": -16,
+      "out_tp": -1.4
+    },
+    {
+      "name": "line-12.wav",
+      "in_i": -14.3,
+      "gain": -1.7,
+      "in_tp": 0,
+      "out_i": -16,
+      "out_tp": -1.7
+    }
+  ],
+  "bed": {
+    "in_i": -18.9,
+    "gain": -1.1,
+    "in_tp": 0,
+    "out_i": -20,
+    "out_tp": -1.5
+  }
+}

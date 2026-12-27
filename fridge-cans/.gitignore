@@ -1,0 +1,8 @@
+# HyperFrames 本地产物（可重建）
+.hyperframes/
+renders/
+node_modules/
+
+# 本地环境（API Key 不入库）
+.env
+.env.*

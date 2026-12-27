@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s12-hero0 { transform-origin: 50% 50%; }
+    #s12-hero1 { transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+    <img
+      id="s12-hero0"
+      class="clip hf-hero"
+      src="../assets/img/img12_fridge_deep.jpg"
+      data-start="0"
+      data-duration="2"
+      data-track-index="0"
+      alt=""
+    />
+    <img
+      id="s12-hero1"
+      class="clip hf-hero"
+      src="../assets/img/img12_bokeh.jpg"
+      data-start="2"
+      data-duration="3.549"
+      data-track-index="0"
+      alt=""
+    />
+    <div class="hf-vignette"></div>
+    <div class="hf-capband" data-track-kind="captions">
+      <p id="s12-cap" class="clip hf-cap" data-start="0.12" data-duration="2.93" data-track-index="1">就静静藏在冰箱深处。</p>
+    </div>
+    <div class="hf-endcard">
+      <p id="s12-title" class="clip hf-title" data-start="3.1" data-duration="2.449" data-track-index="2">冰箱里的罐头</p>
+      <p id="s12-credit" class="clip hf-credit" data-start="3.05" data-duration="2.499" data-track-index="2">音乐：Heartbreaking · Kevin MacLeod · CC BY 4.0</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-hero0", { scale: 1.1, x: 0, y: 0 }, { scale: 1.02, x: 0, y: 0, duration: 2, ease: "none" }, 0);
+    tl.fromTo("#s12-hero1", { scale: 1.02, x: 0, y: 0 }, { scale: 1.06, x: 0, y: 0, duration: 3.549, ease: "none" }, 2);
+    tl.fromTo("#s12-hero1", { opacity: 0 }, { opacity: 1, duration: 0.95, ease: "sine.inOut" }, 2);
+    tl.fromTo("#s12-cap", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, 0.12);
+    tl.to("#s12-cap", { opacity: 0, duration: 0.14, ease: "power2.in" }, 2.91);
+    tl.fromTo("#s12-title", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 3.1);
+    tl.fromTo("#s12-credit", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, 3.05);
+    window.__timelines["s12"] = tl;
+  </script>
+</template>
